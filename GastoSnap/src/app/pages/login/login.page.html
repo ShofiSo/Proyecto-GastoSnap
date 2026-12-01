@@ -1,13 +1,59 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>login</ion-title>
-  </ion-toolbar>
-</ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">login</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="login-container">
+
+    <div class="logo-container">
+      <div class="logo">G</div>
+      <h1>GastoSnap</h1>
+      <p>Controla tus gastos, alcanza tus metas</p>
+    </div>
+
+    <div class="login-card">
+      <h2>¡Bienvenida!</h2>
+      <p class="subtitle">Inicia sesión para continuar</p>
+
+      <form #loginForm="ngForm" (ngSubmit)="iniciarSesion()">
+
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Correo electrónico:</ion-label>
+          <ion-input
+            type="email"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            [(ngModel)]="correo"
+            required
+            email>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Contraseña:</ion-label>
+          <ion-input
+            type="password"
+            name="contrasena"
+            placeholder="Ingresa tu contraseña"
+            [(ngModel)]="contrasena"
+            required
+            minlength="6">
+          </ion-input>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="loginForm.invalid">
+          Iniciar sesión
+        </ion-button>
+
+      </form>
+
+      <div class="register-link">
+        <p>¿Aún no tienes una cuenta?</p>
+        <ion-button fill="clear" routerLink="/registro">
+          Crear cuenta
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
 </ion-content>

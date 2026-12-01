@@ -1,2 +1,25 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+
+:root {
+  /* Color principal: morado GastoSnap */
+  --ion-color-primary: #7952b3;
+  --ion-color-primary-rgb: 121, 82, 179;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6a489e;
+  --ion-color-primary-tint: #8768bc;
+
+  /* Color secundario: lavanda */
+  --ion-color-secondary: #b49add;
+  --ion-color-secondary-rgb: 180, 154, 221;
+  --ion-color-secondary-contrast: #24133d;
+  --ion-color-secondary-contrast-rgb: 36, 19, 61;
+  --ion-color-secondary-shade: #9e87c2;
+  --ion-color-secondary-tint: #bca4e0;
+
+  /* Fondo y textos */
+  --ion-background-color: #f8f6fc;
+  --ion-text-color: #302641;
+
+  /* Bordes y elementos */
+  --ion-border-color: #e7e0f0;
+}
