@@ -1,13 +1,36 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>nuevo-gasto</ion-title>
-  </ion-toolbar>
-</ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">nuevo-gasto</ion-title>
-    </ion-toolbar>
-  </ion-header>
-</ion-content>
+<div class="foto-section">
+  <h3>Fotografía del recibo</h3>
+
+  <p *ngIf="requiereFoto" class="foto-obligatoria">
+    La fotografía es obligatoria para gastos de Q100 o más.
+  </p>
+
+  <p *ngIf="!requiereFoto" class="foto-opcional">
+    Puedes agregar una fotografía si lo deseas.
+  </p>
+
+  <ion-button
+    expand="block"
+    fill="outline"
+    type="button"
+    (click)="tomarFotografia()">
+    {{ fotoRecibo ? 'Tomar otra fotografía' : 'Fotografiar recibo' }}
+  </ion-button>
+
+  <div *ngIf="fotoRecibo" class="preview-container">
+    <img [src]="fotoRecibo" alt="Fotografía del recibo">
+
+    <ion-button
+      color="danger"
+      fill="clear"
+      type="button"
+      (click)="eliminarFotografia()">
+      Eliminar fotografía
+    </ion-button>
+  </div>
+
+  <p *ngIf="mensajeFoto" class="error-message">
+    {{ mensajeFoto }}
+  </p>
+</div>

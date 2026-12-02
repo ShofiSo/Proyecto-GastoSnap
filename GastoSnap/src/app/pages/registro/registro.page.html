@@ -1,13 +1,112 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>registro</ion-title>
-  </ion-toolbar>
-</ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">registro</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="registro-container">
+
+    <div class="logo-container">
+      <div class="logo">G</div>
+      <h1>GastoSnap</h1>
+      <p>¡Comienza a organizar tus finanzas!</p>
+    </div>
+
+    <div class="registro-card">
+      <h2>Crear cuenta</h2>
+      <p class="subtitle">Completa tus datos para registrarte</p>
+
+      <form #registroForm="ngForm"
+        (ngSubmit)="registrarUsuario()">
+
+        <!-- Nombre -->
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Nombre completo:</ion-label>
+          <ion-input
+            type="text"
+            name="nombre"
+            placeholder="Ingresa tu nombre"
+            [(ngModel)]="nombre"
+            required
+            #nombreInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <div class="error-message"
+          *ngIf="nombreInput.invalid && nombreInput.touched">
+          El nombre es obligatorio.
+        </div>
+
+        <!-- Correo -->
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Correo electrónico:</ion-label>
+          <ion-input
+            type="email"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            [(ngModel)]="correo"
+            required
+            email
+            #correoInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <div class="error-message"
+          *ngIf="correoInput.invalid && correoInput.touched">
+          Ingresa un correo electrónico válido.
+        </div>
+
+        <!-- Contraseña -->
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Contraseña:</ion-label>
+          <ion-input
+            type="password"
+            name="contrasena"
+            placeholder="Mínimo 6 caracteres"
+            [(ngModel)]="contrasena"
+            required
+            minlength="6"
+            #contrasenaInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <div class="error-message"
+          *ngIf="contrasenaInput.invalid && contrasenaInput.touched">
+          La contraseña debe tener al menos 6 caracteres.
+        </div>
+
+        <!-- Confirmar contraseña: -->
+        <ion-item class="input-item" lines="none">
+          <ion-label position="stacked">Confirmar contraseña</ion-label>
+          <ion-input
+            type="password"
+            name="confirmarContrasena"
+            placeholder="Repite tu contraseña"
+            [(ngModel)]="confirmarContrasena"
+            required
+            #confirmarInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <div class="error-message"
+          *ngIf="confirmarInput.touched &&
+          confirmarContrasena !== contrasena">
+          Las contraseñas no coinciden.
+        </div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="registroForm.invalid ||
+          contrasena !== confirmarContrasena">
+          Crear mi cuenta
+        </ion-button>
+
+      </form>
+
+      <div class="login-link">
+        <p>¿Ya tienes una cuenta?</p>
+        <ion-button fill="clear" routerLink="/login">
+          Iniciar sesión
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
 </ion-content>
