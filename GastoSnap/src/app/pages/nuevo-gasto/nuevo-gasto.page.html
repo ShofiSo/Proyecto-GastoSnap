@@ -1,36 +1,147 @@
 
-<div class="foto-section">
-  <h3>Fotografía del recibo</h3>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Nuevo gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-  <p *ngIf="requiereFoto" class="foto-obligatoria">
-    La fotografía es obligatoria para gastos de Q100 o más.
-  </p>
+<ion-content class="ion-padding">
 
-  <p *ngIf="!requiereFoto" class="foto-opcional">
-    Puedes agregar una fotografía si lo deseas.
-  </p>
-
-  <ion-button
-    expand="block"
-    fill="outline"
-    type="button"
-    (click)="tomarFotografia()">
-    {{ fotoRecibo ? 'Tomar otra fotografía' : 'Fotografiar recibo' }}
-  </ion-button>
-
-  <div *ngIf="fotoRecibo" class="preview-container">
-    <img [src]="fotoRecibo" alt="Fotografía del recibo">
-
-    <ion-button
-      color="danger"
-      fill="clear"
-      type="button"
-      (click)="eliminarFotografia()">
-      Eliminar fotografía
-    </ion-button>
+  <div class="form-header">
+    <h2>Registrar gasto</h2>
+    <p>Ingresa los detalles de tu compra</p>
   </div>
 
-  <p *ngIf="mensajeFoto" class="error-message">
-    {{ mensajeFoto }}
-  </p>
-</div>
+  <form [formGroup]="gastoForm" (ngSubmit)="guardarGasto()">
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-input
+        formControlName="descripcion"
+        placeholder="Ej. Compra de supermercado">
+      </ion-input>
+    </ion-item>
+
+    <div class="error-message"
+      *ngIf="gastoForm.get('descripcion')?.touched && gastoForm.get('descripcion')?.invalid">
+      Escribe una descripción de 3 a 50 caracteres.
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Monto (Q)</ion-label>
+      <ion-input
+        type="number"
+        inputmode="decimal"
+        formControlName="monto"
+        placeholder="0.00">
+      </ion-input>
+    </ion-item>
+
+    <div class="error-message"
+      *ngIf="gastoForm.get('monto')?.touched && gastoForm.get('monto')?.invalid">
+      Ingresa un monto mayor que cero, con máximo dos decimales.
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Categoría</ion-label>
+      <ion-select
+        formControlName="categoria"
+        placeholder="Selecciona una categoría">
+
+        <ion-select-option
+          *ngFor="let categoria of categorias"
+          [value]="categoria">
+          {{ categoria }}
+        </ion-select-option>
+
+      </ion-select>
+    </ion-item>
+
+    <div class="error-message"
+      *ngIf="gastoForm.get('categoria')?.touched && gastoForm.get('categoria')?.invalid">
+      Selecciona una categoría.
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Fecha del gasto</ion-label>
+      <ion-input
+        type="date"
+        formControlName="fecha">
+      </ion-input>
+    </ion-item>
+
+    <div class="error-message"
+      *ngIf="gastoForm.get('fecha')?.touched && gastoForm.get('fecha')?.invalid">
+
+      <span *ngIf="gastoForm.get('fecha')?.errors?.['required']">
+        La fecha es obligatoria.
+      </span>
+
+      <span *ngIf="gastoForm.get('fecha')?.errors?.['fechaFutura']">
+        La fecha no puede ser futura.
+      </span>
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Nota adicional</ion-label>
+      <ion-textarea
+        formControlName="nota"
+        placeholder="Agrega detalles del gasto"
+        rows="3">
+      </ion-textarea>
+    </ion-item>
+
+    <div class="error-message"
+      *ngIf="gastoForm.get('nota')?.touched && gastoForm.get('nota')?.invalid">
+      La nota es obligatoria para la categoría Otros y admite máximo 150 caracteres.
+    </div>
+
+    <!-- Fotografía del recibo -->
+    <div class="foto-section">
+
+      <h3>Fotografía del recibo</h3>
+
+      <p *ngIf="requiereFoto" class="foto-obligatoria">
+        La fotografía es obligatoria para gastos de Q100 o más.
+      </p>
+
+      <p *ngIf="!requiereFoto" class="foto-opcional">
+        Puedes agregar una fotografía si lo deseas.
+      </p>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        type="button"
+        (click)="tomarFotografia()">
+        {{ fotoRecibo ? 'Tomar otra fotografía' : 'Fotografiar recibo' }}
+      </ion-button>
+
+      <div *ngIf="fotoRecibo" class="preview-container">
+        <img [src]="fotoRecibo" alt="Fotografía del recibo">
+
+        <ion-button
+          color="danger"
+          fill="clear"
+          type="button"
+          (click)="eliminarFotografia()">
+          Eliminar fotografía
+        </ion-button>
+      </div>
+
+      <p *ngIf="mensajeFoto" class="error-message">
+        {{ mensajeFoto }}
+      </p>
+
+    </div>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="formularioInvalido">
+      Guardar gasto
+    </ion-button>
+
+  </form>
+
+</ion-content>
