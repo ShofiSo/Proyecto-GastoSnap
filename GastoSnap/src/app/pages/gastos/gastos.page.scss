@@ -1,0 +1,105 @@
+
+.welcome-section {
+  margin: 12px 5px 20px;
+
+  h2 {
+    color: #49316d;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  p {
+    color: #81758f;
+    margin-bottom: 5px;
+  }
+
+  small {
+    color: #9a8eaa;
+  }
+}
+
+.total-card {
+  margin: 0 0 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7952b3, #a58ad0);
+  color: white;
+  box-shadow: 0 8px 20px #7952b333;
+
+  ion-card-title {
+    color: white;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0;
+  }
+
+  p {
+    color: #f0e9fa;
+  }
+}
+
+.filter-section,
+.list-section {
+  margin: 20px 5px;
+
+  h3 {
+    color: #49316d;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+}
+
+.filter-section ion-item {
+  --background: #f8f6fc;
+  --border-radius: 12px;
+}
+
+.expense-card {
+  margin: 12px 0;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px #49316d12;
+
+  ion-card-title {
+    color: #49316d;
+    font-size: 16px;
+  }
+}
+
+.expense-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  h2 {
+    color: #7952b3;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  p {
+    color: #91869e;
+    font-size: 13px;
+  }
+
+  ion-chip {
+    font-size: 11px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: #81758f;
+}
+
+ion-fab-button {
+  --background: #7952b3;
+  --color: white;
+  font-size: 28px;
+}

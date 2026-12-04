@@ -1,13 +1,95 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>gastos</ion-title>
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis gastos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">gastos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <div class="welcome-section">
+    <h2>Hola, {{ nombreUsuario }}!</h2>
+    <p>Este es el resumen de tus gastos.</p>
+    <small>Carnet: ****{{ carnetUltimosDigitos }}</small>
+  </div>
+
+  <ion-card class="total-card">
+    <ion-card-header>
+      <ion-card-title>Total de gastos</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <h1>Q {{ totalGastos | number:'1.2-2' }}</h1>
+      <p>{{ gastosFiltrados.length }} gastos registrados</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="filter-section">
+    <h3>Filtrar por categoría</h3>
+
+    <ion-item lines="none">
+      <ion-label>Categoría</ion-label>
+
+      <ion-select
+        [(ngModel)]="filtroCategoria"
+        interface="action-sheet"
+        placeholder="Seleccionar">
+
+        <ion-select-option
+          *ngFor="let categoria of categorias"
+          [value]="categoria">
+          {{ categoria }}
+        </ion-select-option>
+
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <div class="list-section">
+    <h3>Mis movimientos</h3>
+
+    <ion-card
+      *ngFor="let gasto of gastosFiltrados"
+      class="expense-card">
+
+      <ion-card-header>
+        <ion-card-title>{{ gasto.descripcion }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="expense-details">
+          <div>
+            <h2>Q {{ gasto.monto | number:'1.2-2' }}</h2>
+            <p>{{ gasto.fecha | date:'dd/MM/yyyy' }}</p>
+          </div>
+
+          <ion-chip color="primary">
+            {{ gasto.categoria }}
+          </ion-chip>
+        </div>
+
+        <ion-button
+          color="danger"
+          fill="clear"
+          size="small"
+          (click)="confirmarEliminacion(gasto)">
+          Eliminar gasto
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="gastosFiltrados.length === 0" class="empty-state">
+      <h3>No hay gastos registrados</h3>
+      <p>Cuando registres un gasto aparecerá aquí.</p>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button
+      color="primary"
+      routerLink="/nuevo-gasto">
+      +
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>
